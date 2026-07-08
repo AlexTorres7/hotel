@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OmniStay · Dashboard de Recepción Virtual</title>
+
+<!-- Tailwind (CDN build — swap for the Tailwind CLI/PostCSS pipeline in the real Vue 3 project) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          display: ['Space Grotesk', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+<!-- Vue 3 (global build, pinned) — in the real project this is `npm create vue@latest` + Vue Router + Pinia -->
+<script src="https://unpkg.com/vue@3.4.31/dist/vue.global.prod.js"></script>
+
+<style>
+  html, body { background: #020617; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<div id="app"></div>
+
+<!-- Component scripts — in the Vue 3 project these become individual .vue SFCs -->
+<script src="js/status-meta.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/room-card.js"></script>
+<script src="js/rooms-view.js"></script>
+<script src="js/checkin-view.js"></script>
+<script src="js/cleaning-view.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Root mount — in the real app this is `createApp(App).use(router).use(pinia).mount('#app')`
+  const app = Vue.createApp(window.AppComponent);
+  app.component('RoomCard', window.RoomCardComponent); // used inside RoomsView's v-for
+  app.mount('#app');
+</script>
+</body>
+</html>
