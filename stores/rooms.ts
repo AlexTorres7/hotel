@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 
-interface Room {
+export interface Room {
     id: number
     number: string
     floor: number
@@ -13,7 +13,7 @@ interface Room {
     reportedHoursAgo?: number
 }
 
-interface Guest {
+export interface Guest {
     name: string
     docId: string
     checkIn: string
